@@ -1,6 +1,6 @@
-# US-Embassy-Photobooth-2026
+# Leap 26 - Tech Conference Photobooth
 
-A standalone, web-based AI Photobooth application celebrating historical eras. Built with React 19, TypeScript, Three.js / WebGL, TensorFlow.js Face-API, and Google Gemini Generative AI.
+A standalone, web-based AI Photobooth application celebrating future tech careers at Leap 26. Built with React 19, TypeScript, Three.js / WebGL, TensorFlow.js Face-API, and Google Gemini Generative AI.
 
 Designed to run seamlessly as a standalone web application in any modern browser, or embedded inside **Unity (Vuplex 3D WebView / CEF)** and **Unreal Engine (WebBrowser Widget / CEF)**.
 

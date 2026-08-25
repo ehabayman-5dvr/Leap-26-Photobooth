@@ -9,7 +9,7 @@ const getAiClient = () => {
   return new GoogleGenAI({ apiKey });
 };
 
-const DASHBOARD_API_URL = "https://ai-photobooth-dashboard.vercel.app/api/projects/b5537414-76f0-429d-99aa-a1f1747f979b/generate";
+const DASHBOARD_API_URL = "https://ai-photobooth-dashboard.vercel.app/api/projects/f7da34cf-40b9-4b51-bbfd-81d45cd0339e/generate";
 /**
  * Increments the generated images count on the dashboard
  */

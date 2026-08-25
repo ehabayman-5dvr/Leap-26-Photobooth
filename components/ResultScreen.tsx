@@ -3,6 +3,7 @@ import { CareerData, EraData, FaceDetectionResult } from '../types';
 import { CyberHudFrame } from './CyberHudFrame';
 import { CyberBackground } from './CyberBackground';
 import { LordIcon, LORD_ICONS } from './LordIcon';
+import { uploadImageToCloudinary } from '../services/cloudinaryService';
 
 interface ResultScreenProps {
   imageSrc: string;
@@ -23,64 +24,38 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
   const [qrCodeUrl, setQrCodeUrl] = useState<string | null>(null);
   const [isUploading, setIsUploading] = useState(false);
 
-  // Auto-Upload Image to Cloud for QR Sharing
+  // Auto-Upload Image directly to Cloudinary (MCIT-Leap26 folder) and generate QR Code
   useEffect(() => {
+    let isCancelled = false;
+
     const uploadImage = async () => {
       if (!imageSrc) return;
       setIsUploading(true);
       setQrCodeUrl(null);
 
       try {
-        const response = await fetch(imageSrc);
-        const blob = await response.blob();
-
-        const formData = new FormData();
-        formData.append('image', blob, 'result.png');
-        formData.append('folder', 'MCIT-Leap26');
-        formData.append('metadata', JSON.stringify({
-          event: 'MCIT-Future-Career-Photobooth-Leap26',
-          photobooth_id: 'MCIT-Photobooth-Leap26',
+        const result = await uploadImageToCloudinary(imageSrc, {
           career: era.name,
           prompt: prompt
-        }));
+        });
 
-        let apiResponse = null;
-        const maxAttempts = 3;
-
-        for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-          try {
-            const uploadRes = await fetch('https://qr-web-api.vercel.app/upload', {
-              method: 'POST',
-              body: formData,
-            });
-
-            if (uploadRes.ok) {
-              apiResponse = await uploadRes.json();
-              break;
-            }
-          } catch (e) {
-            console.warn(`[QR API] Attempt ${attempt} failed:`, e);
-          }
-
-          if (attempt < maxAttempts) {
-            const delay = Math.pow(2, attempt) * 1000;
-            await new Promise(r => setTimeout(r, delay));
-          }
-        }
-
-        if (apiResponse?.qrCodeUrl) {
-          setQrCodeUrl(apiResponse.qrCodeUrl);
-        } else {
-          throw new Error('Failed to retrieve QR code URL after retries');
+        if (!isCancelled && result.qrCodeUrl) {
+          setQrCodeUrl(result.qrCodeUrl);
         }
       } catch (error) {
-        console.error('[QR API] Final Error:', error);
+        console.error('[Cloudinary Upload] Error:', error);
       } finally {
-        setIsUploading(false);
+        if (!isCancelled) {
+          setIsUploading(false);
+        }
       }
     };
 
     uploadImage();
+
+    return () => {
+      isCancelled = true;
+    };
   }, [imageSrc, era.name, prompt]);
 
   return (

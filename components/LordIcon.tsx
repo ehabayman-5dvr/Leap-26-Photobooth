@@ -52,16 +52,16 @@ export const LORD_ICONS = {
   // Navigation & Actions
   RELOAD: 'https://cdn.lordicon.com/rsbokaso.json',      // Animated Refresh/Reload
   ROCKET: 'https://cdn.lordicon.com/vduvxizq.json',      // Futuristic Rocket Launch
-  ADVENTURE: 'https://cdn.lordicon.com/fpmskzsv.json',   // Explore/Adventure Flag & Compass
+  ADVENTURE: 'https://cdn.lordicon.com/kthelypq.json',   // Explore/Adventure Compass & Journey
   ARROW_RIGHT: 'https://cdn.lordicon.com/vduvxizq.json', // Proceed / Forward
-  PORTAL: 'https://cdn.lordicon.com/ujxzdfgx.json',      // Galaxy / Planet Orbit
+  PORTAL: 'https://cdn.lordicon.com/etwtznjn.json',      // Galaxy / Planet Orbit
 
   // Technology & AI
   AI_BRAIN: 'https://cdn.lordicon.com/gqzfzudq.json',    // Digital AI Chip / Brain
   QUANTUM: 'https://cdn.lordicon.com/abfverha.json',     // Quantum / High-Tech Orb
-  SPARKLE: 'https://cdn.lordicon.com/hgqdtxhy.json',     // Shimmering Stars / Magic
+  SPARKLE: 'https://cdn.lordicon.com/wzwygmng.json',     // Shimmering Stars / Magic
   SCANNER: 'https://cdn.lordicon.com/gsqxdxog.json',     // Barcode / QR Scanner
-  QR_CARD: 'https://cdn.lordicon.com/nocvdpmm.json',     // Cloud / Digital Download
+  QR_CARD: 'https://cdn.lordicon.com/udwhdpod.json',     // Cloud / Digital Download
 
   // Camera & Media
   CAMERA: 'https://cdn.lordicon.com/vixtkkbk.json',      // Shutter Lens / Focus
