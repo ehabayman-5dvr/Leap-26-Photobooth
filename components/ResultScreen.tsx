@@ -4,6 +4,7 @@ import { CyberHudFrame } from './CyberHudFrame';
 import { CyberBackground } from './CyberBackground';
 import { LordIcon, LORD_ICONS } from './LordIcon';
 import { uploadImageToCloudinary } from '../services/cloudinaryService';
+import { compositeImageWithFrame } from '../services/frameCompositeService';
 
 interface ResultScreenProps {
   imageSrc: string;
@@ -24,7 +25,7 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
   const [qrCodeUrl, setQrCodeUrl] = useState<string | null>(null);
   const [isUploading, setIsUploading] = useState(false);
 
-  // Auto-Upload Image directly to Cloudinary (MCIT-Leap26 folder) and generate QR Code
+  // Auto-Upload Image directly to Cloudinary (MCIT-Leap26 folder) with static frame overlay
   useEffect(() => {
     let isCancelled = false;
 
@@ -34,7 +35,10 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
       setQrCodeUrl(null);
 
       try {
-        const result = await uploadImageToCloudinary(imageSrc, {
+        // Bake the Cyber HUD frame overlay onto the image
+        const framedImage = await compositeImageWithFrame(imageSrc);
+
+        const result = await uploadImageToCloudinary(framedImage, {
           career: era.name,
           prompt: prompt
         });
