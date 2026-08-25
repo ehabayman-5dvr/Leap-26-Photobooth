@@ -39,8 +39,8 @@ export interface GenerationResult {
 }
 
 /**
- * Builds a refined, culturally aware subject description block using detected genders,
- * enforcing identity preservation, authentic Saudi clothing rules (Thobe/Hijab with subtle modernization, no cut changes),
+ * Builds a refined subject description block using detected faces,
+ * enforcing authentic identity preservation, faithful clothing preservation with subtle futuristic glimpses,
  * standing postures, and environmental lighting adjustment.
  */
 const buildSubjectDescription = (faceData: FaceDetectionResult, career: CareerData): string => {
@@ -65,11 +65,10 @@ const buildSubjectDescription = (faceData: FaceDetectionResult, career: CareerDa
   lines.push(`- The reference photo contains ${subjectSummary}. Transform ${totalPeople === 1 ? 'this exact individual' : 'these exact individuals'} into successful, visionary professionals in this field.`);
   lines.push(`- Strictly preserve every subject's authentic facial identity, face structure, eye shape, nose, lips, natural skin tone, and approximate age. Do not stylize, alter facial features, or replace with generic faces.`);
 
-  // Clothing & Cultural Rules (Saudi context)
-  lines.push(`\nCLOTHING & CULTURAL AUTHENTICITY:`);
-  lines.push(`- MALE ATTIRE / THOBE (JALABIYA): If a male subject is wearing a traditional Thobe / Jalabiya in the reference photo, PRESERVE the Thobe / Jalabiya with authentic cultural dignity. Maintain its authentic garment cut, collar style, and clean natural drape extending to just above the shoes/sneakers, with footwear clearly visible. Do NOT replace with a Western suit or sci-fi armor. Apply only subtle modernizing touches (crisp premium tailoring, subtle contemporary details) without altering the authentic traditional cut.`);
-  lines.push(`- FEMALE ATTIRE / HIJAB & HAIR: If a female subject is wearing a hijab (no visible hair) in the reference photo, PRESERVE complete modesty and 100% coverage (hair, neck, and ears fully covered). Do not reveal hair or alter the hijab coverage. If a female subject is not wearing a hijab and has visible hair, preserve her natural hair style, texture, and color without adding a hijab.`);
-  lines.push(`- GENERAL ATTIRE: For subjects in contemporary or smart-casual clothing, preserve their original outfits with subtle modern tech-professional refinement. Avoid sci-fi armor, fantasy costumes, or glowing bodysuits.`);
+  // Clothing & Hairstyle Preservation
+  lines.push(`\nCLOTHING & APPEARANCE PRESERVATION:`);
+  lines.push(`- CLOTHING PRESERVATION: Faithfully preserve each subject's actual clothing and outfit type from the reference photo (e.g., if wearing a t-shirt, casual shirt, jacket, hoodie, suit, or traditional attire, maintain that exact garment category and base style). Do NOT change or replace the clothing type with unrequested garments (e.g. do NOT turn a t-shirt or casual shirt into a traditional robe, suit, or uniform unless already worn in the reference photo). Apply only subtle, clean modern tech-professional refinement and crisp tailoring with subtle futuristic glimpses, avoiding exaggerated sci-fi armor, fantasy costumes, or glowing bodysuits.`);
+  lines.push(`- HAIR & HEADWEAR PRESERVATION: Faithfully preserve each subject's head appearance exactly as seen in the reference photo. If a subject has visible hair, preserve their natural hair style, texture, length, and color without adding any head covering. If a subject is wearing a hijab or head covering in the reference photo, preserve their head covering style and coverage faithfully.`);
 
   // Body Posture & Individuality
   lines.push(`\nBODY POSTURE & INDIVIDUALITY:`);
