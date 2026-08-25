@@ -101,10 +101,14 @@ export async function uploadImageToCloudinary(
     throw lastError || new Error('Failed to retrieve hosted image URL from Cloudinary');
   }
 
-  // Generate QR code pointing directly to the Cloudinary hosted image
+  // Compose target URL with Photobooth Viewer endpoint
+  const viewerBaseUrl = 'https://photobooth-viewer.vercel.app/?url=';
+  const targetViewerUrl = `${viewerBaseUrl}${encodeURIComponent(secureUrl)}`;
+
+  // Generate QR code pointing to the photobooth viewer
   let qrCodeUrl = '';
   try {
-    qrCodeUrl = await QRCode.toDataURL(secureUrl, {
+    qrCodeUrl = await QRCode.toDataURL(targetViewerUrl, {
       width: 512,
       margin: 2,
       color: {
@@ -114,7 +118,7 @@ export async function uploadImageToCloudinary(
     });
   } catch (qrErr) {
     console.warn('[QR Generator] QRCode.toDataURL error, using fallback endpoint:', qrErr);
-    qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=${encodeURIComponent(secureUrl)}`;
+    qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=${encodeURIComponent(targetViewerUrl)}`;
   }
 
   return {
