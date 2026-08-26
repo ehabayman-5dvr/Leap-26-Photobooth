@@ -44,12 +44,12 @@ export const CapturePreview: React.FC<CapturePreviewProps> = ({
   };
 
   return (
-    <div className="h-full w-full relative overflow-hidden bg-[#040612] flex flex-col items-center justify-between p-4 md:p-6 select-none">
+    <div className="h-full w-full relative overflow-hidden bg-[#040612] flex flex-col items-center justify-between p-2 sm:p-4 select-none">
       {/* Dynamic Cyber Background */}
       <CyberBackground />
 
       {/* Main Preview Container - Cyber HUD Frame */}
-      <div className="relative z-10 w-full flex-grow flex items-center justify-center max-h-[70vh] my-auto animate-scale-in">
+      <div className="relative z-10 w-full flex-grow flex items-center justify-center max-h-[80vh] my-auto animate-scale-in">
         <div className="h-full aspect-[2/3] max-w-full relative flex items-center justify-center">
           <CyberHudFrame className="w-full h-full">
             <div className="relative w-full h-full overflow-hidden flex items-center justify-center bg-black">

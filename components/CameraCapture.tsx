@@ -148,12 +148,12 @@ export const CameraCapture: React.FC<CameraCaptureProps> = ({
   }
 
   return (
-    <div className="h-full w-full bg-[#040612] relative flex flex-col items-center justify-between overflow-hidden p-4 md:p-6 select-none">
+    <div className="h-full w-full bg-[#040612] relative flex flex-col items-center justify-between overflow-hidden p-2 sm:p-4 select-none">
       {/* Dynamic Interactive Cyber Background */}
       <CyberBackground />
 
       {/* Main Central Viewport: Cyber HUD Frame with Video */}
-      <div className="relative z-10 w-full flex-grow flex items-center justify-center max-h-[70vh] my-auto">
+      <div className="relative z-10 w-full flex-grow flex items-center justify-center max-h-[82vh] my-auto">
         <div className="h-full aspect-[2/3] max-w-full relative flex items-center justify-center">
           <CyberHudFrame className="w-full h-full">
             {/* Live Rotated Video Preview */}
