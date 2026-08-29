@@ -68,7 +68,7 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
       <CyberBackground />
 
       {/* Main Content Card: Cyber HUD Frame with Result */}
-      <div className="relative z-10 w-full flex-grow flex items-center justify-center max-h-[78vh] my-auto animate-scale-in">
+      <div className="relative z-10 w-full flex-grow flex items-center justify-center max-h-[68vh] sm:max-h-[72vh] md:max-h-[76vh] my-auto animate-scale-in">
         <div className="h-full aspect-[2/3] max-w-full relative flex items-center justify-center">
           <CyberHudFrame className="w-full h-full">
             <div className="relative w-full h-full overflow-hidden flex items-center justify-center bg-black">
@@ -83,19 +83,19 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
         </div>
       </div>
 
-      {/* Bottom Controls Area: Enlarged Glowing QR & Interactive Animated Button */}
-      <div className="relative z-20 w-full max-w-3xl px-4 flex flex-col md:flex-row items-center justify-center gap-6 md:gap-10 pb-4 md:pb-6 animate-slide-in-bottom">
+      {/* Bottom Controls Area: Glowing QR & Compact Interactive Animated Button */}
+      <div className="relative z-20 w-full max-w-3xl px-3 sm:px-4 flex flex-row items-center justify-center gap-4 sm:gap-6 md:gap-8 pb-3 md:pb-5 animate-slide-in-bottom">
         
         {/* INTERACTIVE ANIMATED NEW JOURNEY BUTTON WITH LORDICON */}
-        <div className="w-full md:w-auto flex-1 flex justify-center">
+        <div className="flex justify-center flex-shrink-0">
           <button
             onClick={onRestart}
-            className="cyber-button-glow group relative w-full max-w-md py-5 px-8 rounded-[24px] overflow-hidden flex items-center justify-center gap-4 transition-all duration-300 active:scale-95 cursor-pointer"
+            className="cyber-button-glow group relative px-4 py-3 sm:px-6 sm:py-4 md:px-7 md:py-4 rounded-[20px] md:rounded-[24px] overflow-hidden flex items-center justify-center gap-2.5 sm:gap-3 transition-all duration-300 active:scale-95 cursor-pointer"
           >
             {/* Outer Animated Shimmering Gradient Border */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#00E5FF] via-[#9D4EDD] to-[#D946EF] animate-gradient-fast rounded-[24px] p-[2.5px]">
+            <div className="absolute inset-0 bg-gradient-to-r from-[#00E5FF] via-[#9D4EDD] to-[#D946EF] animate-gradient-fast rounded-[20px] md:rounded-[24px] p-[2px] md:p-[2.5px]">
               {/* Inner Dark Glass Surface */}
-              <div className="w-full h-full bg-[#080D26]/90 group-hover:bg-[#0E163E]/90 backdrop-blur-xl rounded-[22px] transition-colors duration-300" />
+              <div className="w-full h-full bg-[#080D26]/90 group-hover:bg-[#0E163E]/90 backdrop-blur-xl rounded-[18px] md:rounded-[22px] transition-colors duration-300" />
             </div>
 
             {/* Glowing Light Sweep Highlight */}
@@ -105,16 +105,16 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
             <div className="absolute -inset-1 bg-gradient-to-r from-cyan-400/40 via-purple-600/40 to-pink-500/40 blur-xl opacity-75 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
             {/* Button Content with Animated LordIcon */}
-            <div className="relative z-10 flex items-center justify-center gap-3.5">
+            <div className="relative z-10 flex items-center justify-center gap-2 sm:gap-3">
               <LordIcon
                 src={LORD_ICONS.PORTAL}
                 trigger="loop"
-                size={34}
+                size={26}
                 colors="primary:#00e5ff,secondary:#d946ef"
                 className="drop-shadow-[0_0_10px_rgba(0,229,255,0.9)]"
               />
               <span 
-                className="text-base md:text-lg font-cyber font-black tracking-[0.2em] text-white uppercase"
+                className="text-xs sm:text-sm md:text-base font-cyber font-black tracking-[0.12em] sm:tracking-[0.16em] md:tracking-[0.2em] text-white uppercase whitespace-nowrap"
                 style={{
                   textShadow: '0 0 12px rgba(0, 229, 255, 0.8), 0 0 25px rgba(217, 70, 239, 0.6)'
                 }}
@@ -124,7 +124,7 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
               <LordIcon
                 src={LORD_ICONS.SPARKLE}
                 trigger="loop"
-                size={28}
+                size={22}
                 colors="primary:#d946ef,secondary:#ffffff"
                 className="drop-shadow-[0_0_8px_rgba(217,70,239,0.9)]"
               />
@@ -132,25 +132,25 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
           </button>
         </div>
 
-        {/* ENLARGED GLOWING HOLOGRAPHIC QR CARD WITH LORDICON */}
-        <div className="flex flex-col items-center gap-2">
+        {/* GLOWING HOLOGRAPHIC QR CARD WITH LORDICON */}
+        <div className="flex flex-col items-center gap-1 sm:gap-2 flex-shrink-0">
           {/* Holographic Glowing Outer Container */}
-          <div className="relative p-[3px] rounded-[28px] bg-gradient-to-tr from-[#00E5FF] via-[#7B2CBF] to-[#D946EF] shadow-[0_0_45px_rgba(0,229,255,0.5),0_0_70px_rgba(217,70,239,0.35)] animate-pulse-medium">
+          <div className="relative p-[2px] sm:p-[3px] rounded-[20px] sm:rounded-[28px] bg-gradient-to-tr from-[#00E5FF] via-[#7B2CBF] to-[#D946EF] shadow-[0_0_30px_rgba(0,229,255,0.4),0_0_50px_rgba(217,70,239,0.3)] animate-pulse-medium">
             
             {/* Ambient Background Blur Glow */}
-            <div className="absolute -inset-2 bg-gradient-to-r from-cyan-400/30 to-purple-600/30 blur-xl rounded-[32px] pointer-events-none" />
+            <div className="absolute -inset-1.5 sm:-inset-2 bg-gradient-to-r from-cyan-400/30 to-purple-600/30 blur-lg sm:blur-xl rounded-[24px] sm:rounded-[32px] pointer-events-none" />
 
             {/* Inner QR Card */}
-            <div className="relative w-40 h-40 md:w-48 md:h-48 bg-white rounded-[26px] p-3 flex flex-col items-center justify-center overflow-hidden">
+            <div className="relative w-28 h-28 sm:w-36 sm:h-36 md:w-44 md:h-44 bg-white rounded-[18px] sm:rounded-[26px] p-2 sm:p-3 flex flex-col items-center justify-center overflow-hidden">
               {isUploading ? (
-                <div className="flex flex-col items-center justify-center gap-2">
+                <div className="flex flex-col items-center justify-center gap-1.5 sm:gap-2">
                   <LordIcon
                     src={LORD_ICONS.SCANNER}
                     trigger="loop"
-                    size={46}
+                    size={36}
                     colors="primary:#7b2cbf,secondary:#00e5ff"
                   />
-                  <span className="text-[11px] text-slate-700 font-cyber font-bold uppercase tracking-wider animate-pulse">
+                  <span className="text-[9px] sm:text-[11px] text-slate-700 font-cyber font-bold uppercase tracking-wider animate-pulse">
                     Generating QR
                   </span>
                 </div>
@@ -159,33 +159,33 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
                   src={qrCodeUrl}
                   alt="QR Code for Photo Download"
                   draggable="false"
-                  className="w-full h-full object-contain drop-shadow-sm rounded-[14px]"
+                  className="w-full h-full object-contain drop-shadow-sm rounded-[10px] sm:rounded-[14px]"
                 />
               ) : (
-                <div className="flex flex-col items-center justify-center gap-2">
+                <div className="flex flex-col items-center justify-center gap-1 sm:gap-2">
                   <LordIcon
                     src={LORD_ICONS.QR_CARD}
                     trigger="loop"
-                    size={46}
+                    size={36}
                     colors="primary:#7b2cbf,secondary:#00e5ff"
                   />
-                  <span className="text-[10px] text-slate-500 font-cyber font-bold uppercase">Preparing</span>
+                  <span className="text-[9px] sm:text-[10px] text-slate-500 font-cyber font-bold uppercase">Preparing</span>
                 </div>
               )}
 
               {/* Corner Tech Brackets on QR Card */}
-              <div className="absolute top-2 left-2 w-3 h-3 border-t-2 border-l-2 border-cyan-500 pointer-events-none" />
-              <div className="absolute top-2 right-2 w-3 h-3 border-t-2 border-r-2 border-purple-500 pointer-events-none" />
-              <div className="absolute bottom-2 left-2 w-3 h-3 border-b-2 border-l-2 border-cyan-500 pointer-events-none" />
-              <div className="absolute bottom-2 right-2 w-3 h-3 border-b-2 border-r-2 border-purple-500 pointer-events-none" />
+              <div className="absolute top-1.5 left-1.5 sm:top-2 sm:left-2 w-2.5 h-2.5 sm:w-3 sm:h-3 border-t-2 border-l-2 border-cyan-500 pointer-events-none" />
+              <div className="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 w-2.5 h-2.5 sm:w-3 sm:h-3 border-t-2 border-r-2 border-purple-500 pointer-events-none" />
+              <div className="absolute bottom-1.5 left-1.5 sm:bottom-2 sm:left-2 w-2.5 h-2.5 sm:w-3 sm:h-3 border-b-2 border-l-2 border-cyan-500 pointer-events-none" />
+              <div className="absolute bottom-1.5 right-1.5 sm:bottom-2 sm:right-2 w-2.5 h-2.5 sm:w-3 sm:h-3 border-b-2 border-r-2 border-purple-500 pointer-events-none" />
             </div>
           </div>
 
           {/* Subtitle with pulsing radar dot */}
-          <div className="flex items-center gap-2 mt-1">
-            <div className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
+          <div className="flex items-center gap-1.5 sm:gap-2 mt-0.5 sm:mt-1">
+            <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-cyan-400 animate-ping" />
             <span 
-              className="text-xs md:text-sm font-cyber font-bold uppercase tracking-[0.18em] text-cyan-200"
+              className="text-[10px] sm:text-xs md:text-sm font-cyber font-bold uppercase tracking-[0.14em] sm:tracking-[0.18em] text-cyan-200 whitespace-nowrap"
               style={{ textShadow: '0 0 10px rgba(0, 229, 255, 0.8)' }}
             >
               Scan for Digital Copy
