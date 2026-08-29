@@ -68,7 +68,7 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
       <CyberBackground />
 
       {/* Main Content Card: Cyber HUD Frame with Result */}
-      <div className="relative z-10 w-full flex-grow flex items-center justify-center max-h-[68vh] sm:max-h-[72vh] md:max-h-[76vh] my-auto animate-scale-in">
+      <div className="relative z-10 w-full flex-grow flex items-center justify-center max-h-[82vh] my-auto animate-scale-in">
         <div className="h-full aspect-[2/3] max-w-full relative flex items-center justify-center">
           <CyberHudFrame className="w-full h-full">
             <div className="relative w-full h-full overflow-hidden flex items-center justify-center bg-black">
