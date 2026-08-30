@@ -142,95 +142,117 @@ export const CYBER_FRAME_SVG = `
 </svg>
 `;
 
-/**
- * Composites the given image with the Cyber HUD frame.
- * Produces a high-resolution 1200x1800 2:3 vertical photo with the static Cyber HUD frame overlay.
- */
-export async function compositeImageWithFrame(rawImageSrc: string): Promise<string> {
-  return new Promise((resolve) => {
+function loadImage(src: string): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
     const img = new Image();
     img.crossOrigin = 'anonymous';
-
-    img.onload = () => {
-      try {
-        const width = 1200;
-        const height = 1800;
-
-        const canvas = document.createElement('canvas');
-        canvas.width = width;
-        canvas.height = height;
-        const ctx = canvas.getContext('2d');
-
-        if (!ctx) {
-          return resolve(rawImageSrc);
-        }
-
-        // 1. Dark Cyber Background for corner margins
-        ctx.fillStyle = '#040612';
-        ctx.fillRect(0, 0, width, height);
-
-        // 2. Draw Clipped Image inside the chamfered HUD Frame
-        ctx.save();
-        ctx.beginPath();
-        ctx.moveTo(width * 0.175, height * 0.0333);
-        ctx.lineTo(width * 0.825, height * 0.0333);
-        ctx.lineTo(width * 0.95, height * 0.1167);
-        ctx.lineTo(width * 0.95, height * 0.8833);
-        ctx.lineTo(width * 0.825, height * 0.9667);
-        ctx.lineTo(width * 0.175, height * 0.9667);
-        ctx.lineTo(width * 0.05, height * 0.8833);
-        ctx.lineTo(width * 0.05, height * 0.1167);
-        ctx.closePath();
-        ctx.clip();
-
-        // Calculate aspect fill
-        const imgRatio = img.width / img.height;
-        const targetRatio = width / height;
-        let drawW = width;
-        let drawH = height;
-        let drawX = 0;
-        let drawY = 0;
-
-        if (imgRatio > targetRatio) {
-          drawW = height * imgRatio;
-          drawX = (width - drawW) / 2;
-        } else {
-          drawH = width / imgRatio;
-          drawY = (height - drawH) / 2;
-        }
-
-        ctx.drawImage(img, drawX, drawY, drawW, drawH);
-        ctx.restore();
-
-        // 3. Draw Static SVG Frame Overlay
-        const frameImg = new Image();
-        const svgBlob = new Blob([CYBER_FRAME_SVG], { type: 'image/svg+xml;charset=utf-8' });
-        const svgUrl = URL.createObjectURL(svgBlob);
-
-        frameImg.onload = () => {
-          ctx.drawImage(frameImg, 0, 0, width, height);
-          URL.revokeObjectURL(svgUrl);
-          const finalDataUrl = canvas.toDataURL('image/jpeg', 0.95);
-          resolve(finalDataUrl);
-        };
-
-        frameImg.onerror = () => {
-          URL.revokeObjectURL(svgUrl);
-          resolve(canvas.toDataURL('image/jpeg', 0.95));
-        };
-
-        frameImg.src = svgUrl;
-      } catch (err) {
-        console.error('[Frame Composite] Error during composition:', err);
-        resolve(rawImageSrc);
-      }
-    };
-
-    img.onerror = (err) => {
-      console.error('[Frame Composite] Failed to load source image:', err);
-      resolve(rawImageSrc);
-    };
-
-    img.src = rawImageSrc;
+    img.onload = () => resolve(img);
+    img.onerror = (e) => reject(e);
+    img.src = src;
   });
+}
+
+/**
+ * Composites the given image with the Cyber HUD frame and Logos banner.
+ * Produces a high-resolution 1200x1800 2:3 vertical photo with the static Cyber HUD frame overlay and bottom logos bar.
+ */
+export async function compositeImageWithFrame(rawImageSrc: string): Promise<string> {
+  try {
+    const [img, logoImg] = await Promise.all([
+      loadImage(rawImageSrc),
+      loadImage('/Logos-Frame.png').catch((err) => {
+        console.warn('[Frame Composite] Could not load Logos-Frame.png:', err);
+        return null;
+      })
+    ]);
+
+    const width = 1200;
+    const height = 1800;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+
+    if (!ctx) {
+      return rawImageSrc;
+    }
+
+    // 1. Dark Cyber Background for corner margins
+    ctx.fillStyle = '#040612';
+    ctx.fillRect(0, 0, width, height);
+
+    // 2. Draw Clipped Image inside the chamfered HUD Frame
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(width * 0.175, height * 0.0333);
+    ctx.lineTo(width * 0.825, height * 0.0333);
+    ctx.lineTo(width * 0.95, height * 0.1167);
+    ctx.lineTo(width * 0.95, height * 0.8833);
+    ctx.lineTo(width * 0.825, height * 0.9667);
+    ctx.lineTo(width * 0.175, height * 0.9667);
+    ctx.lineTo(width * 0.05, height * 0.8833);
+    ctx.lineTo(width * 0.05, height * 0.1167);
+    ctx.closePath();
+    ctx.clip();
+
+    // Calculate aspect fill
+    const imgRatio = img.width / img.height;
+    const targetRatio = width / height;
+    let drawW = width;
+    let drawH = height;
+    let drawX = 0;
+    let drawY = 0;
+
+    if (imgRatio > targetRatio) {
+      drawW = height * imgRatio;
+      drawX = (width - drawW) / 2;
+    } else {
+      drawH = width / imgRatio;
+      drawY = (height - drawH) / 2;
+    }
+
+    ctx.drawImage(img, drawX, drawY, drawW, drawH);
+
+    // 2.5 Draw Logos-Frame banner at the bottom inside the chamfer cut
+    if (logoImg) {
+      const barY = height * 0.855;
+      const barH = height - barY;
+
+      // Draw continuous background gradient across full width of cut frame base
+      const grad = ctx.createLinearGradient(0, 0, width, 0);
+      grad.addColorStop(0, '#42b8ff');
+      grad.addColorStop(0.4, '#5f8dff');
+      grad.addColorStop(0.8, '#7c63ff');
+      grad.addColorStop(1, '#8b4dff');
+
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, barY, width, barH);
+
+      // Draw Logos safely inset away from side chamfers and bottom bezel
+      const logoScale = 0.76;
+      const logoW = width * logoScale;
+      const logoH = logoW / (logoImg.width / logoImg.height);
+      const logoX = (width - logoW) / 2;
+      const logoY = 1555;
+      ctx.drawImage(logoImg, logoX, logoY, logoW, logoH);
+    }
+
+    ctx.restore();
+
+    // 3. Draw Static SVG Frame Overlay
+    const svgBlob = new Blob([CYBER_FRAME_SVG], { type: 'image/svg+xml;charset=utf-8' });
+    const svgUrl = URL.createObjectURL(svgBlob);
+    try {
+      const frameImg = await loadImage(svgUrl);
+      ctx.drawImage(frameImg, 0, 0, width, height);
+    } finally {
+      URL.revokeObjectURL(svgUrl);
+    }
+
+    return canvas.toDataURL('image/jpeg', 0.95);
+  } catch (err) {
+    console.error('[Frame Composite] Error during composition:', err);
+    return rawImageSrc;
+  }
 }

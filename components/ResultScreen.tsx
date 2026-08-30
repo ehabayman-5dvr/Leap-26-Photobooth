@@ -78,6 +78,25 @@ export const ResultScreen: React.FC<ResultScreenProps> = ({
                 draggable="false"
                 className="w-full h-full object-cover"
               />
+
+              {/* Bottom Logos Frame Bar Overlay taking the cut frame shape */}
+              <div 
+                className="absolute inset-x-0 bottom-0 pointer-events-none z-20 flex items-center justify-center"
+                style={{
+                  height: '14.5%',
+                  background: 'linear-gradient(90deg, #42b8ff 0%, #5f8dff 40%, #7c63ff 80%, #8b4dff 100%)',
+                  paddingBottom: '3.2%'
+                }}
+              >
+                <div className="w-[76%] h-full flex items-center justify-center">
+                  <img
+                    src="/Logos-Frame.png"
+                    alt="LEAP & Future Skills Logos"
+                    className="w-full h-full object-contain"
+                    draggable="false"
+                  />
+                </div>
+              </div>
             </div>
           </CyberHudFrame>
         </div>
